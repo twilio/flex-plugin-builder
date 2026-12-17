@@ -542,6 +542,30 @@ describe('Commands/FlexPluginsStart', () => {
       dependencies: {},
     };
 
+    it('should remove the legacy postinstall that calls the removed flex-plugin binary', async () => {
+      const cmd = await removeLegacyPlugin();
+
+      const pkg = { ..._pkg, scripts: { postinstall: 'flex-plugin pre-script-check', test: 'jest' } };
+      jest.spyOn(cmd, 'pkg', 'get').mockReturnValue(pkg);
+      jest.spyOn(fs, 'writeJSONFile').mockReturnThis();
+
+      await cmd.updatePackageJson({ remove: [], devDeps: {}, deps: {} });
+
+      expect(pkg.scripts).toEqual({ test: 'jest' });
+    });
+
+    it('should keep a postinstall that the user has customised', async () => {
+      const cmd = await removeLegacyPlugin();
+
+      const pkg = { ..._pkg, scripts: { postinstall: 'node setup.js' } };
+      jest.spyOn(cmd, 'pkg', 'get').mockReturnValue(pkg);
+      jest.spyOn(fs, 'writeJSONFile').mockReturnThis();
+
+      await cmd.updatePackageJson({ remove: [], devDeps: {}, deps: {} });
+
+      expect(pkg.scripts).toEqual({ postinstall: 'node setup.js' });
+    });
+
     it('should remove dependencies', async () => {
       const cmd = await removeLegacyPlugin();
 

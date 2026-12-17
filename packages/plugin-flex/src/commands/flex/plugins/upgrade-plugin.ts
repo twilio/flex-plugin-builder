@@ -108,6 +108,8 @@ export default class FlexPluginsUpgradePlugin extends FlexPlugin {
     flexPluginPackage,
   ];
 
+  private static legacyPostinstall = 'flex-plugin pre-script-check';
+
   private static cracoConfigSha = '4a8ecfec7b70da88a0849b7b0163808b2cc46eee08c9ab599c8aa3525ff01546';
 
   private static packagesToRemoveFlexUI2 = {
@@ -420,6 +422,14 @@ export default class FlexPluginsUpgradePlugin extends FlexPlugin {
         custom(pkg);
       }
       delete pkg.browserslist;
+
+      /*
+       * Plugins created from the older templates run the flex-plugin binary on postinstall. That binary only
+       * ships in flex-plugin-scripts, which is removed above, so every later install would fail without this.
+       */
+      if (pkg.scripts && pkg.scripts.postinstall === FlexPluginsUpgradePlugin.legacyPostinstall) {
+        delete pkg.scripts.postinstall;
+      }
 
       writeJSONFile(pkg, this.cwd, 'package.json');
     });

@@ -131,20 +131,26 @@ export default (
         compiler.hooks.tsCompiled.call(messages.warnings as string[], messages.errors as string[]);
       }
 
-      const config = readRunPluginsJson();
+      /*
+       * Every plugin process read-modify-writes the same runPlugins.json when it finishes compiling. The random
+       * delay (same as the webpack 4 compiler) staggers them so the last writer does not drop another's entry.
+       */
+      setTimeout(() => {
+        const config = readRunPluginsJson();
 
-      // Add the plugin to the loaded plugins configuration file
-      if (isJavaScriptServer) {
-        config.loadedPlugins.push(getPaths().app.name);
-        writeJSONFile(config, getCliPaths().localPluginsJsonPath);
-      }
+        // Add the plugin to the loaded plugins configuration file
+        if (isJavaScriptServer) {
+          config.loadedPlugins.push(getPaths().app.name);
+          writeJSONFile(config, getCliPaths().localPluginsJsonPath);
+        }
 
-      // Check to see if the plugin is the last bundle to be loaded
-      onCompile({
-        result,
-        appName: getPaths().app.name,
-        lastPluginBundle: config.plugins.length === config.loadedPlugins.length,
-      });
+        // Check to see if the plugin is the last bundle to be loaded
+        onCompile({
+          result,
+          appName: getPaths().app.name,
+          lastPluginBundle: config.plugins.length === config.loadedPlugins.length,
+        });
+      }, Math.round(Math.random() * 1000));
     });
 
     return compiler;

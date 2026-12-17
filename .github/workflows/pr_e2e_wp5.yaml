@@ -6,7 +6,7 @@ on:
 
 jobs:
   get-version:
-    if: ${{ github.event.label.name == vars.E2E_LABEL }}
+    if: ${{ github.event.label.name == vars.E2E_WP5_LABEL }}
     runs-on: ubuntu-latest-large
     outputs:
       branch: ${{ steps.extractBranch.outputs.branch }}
@@ -24,7 +24,7 @@ jobs:
   e2e-test:
     needs: get-version
     uses: ./.github/workflows/~reusable_e2e_all_OS.yaml
-    if: ${{ github.event.label.name == vars.E2E_LABEL }}
+    if: ${{ github.event.label.name == vars.E2E_WP5_LABEL }}
     with:
       BRANCH: ${{ needs.get-version.outputs.branch }}
       NPM_IGNORE_PREFIX: ${{ vars.NPM_IGNORE_PREFIX }}
