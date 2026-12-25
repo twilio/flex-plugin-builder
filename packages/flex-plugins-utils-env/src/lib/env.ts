@@ -49,7 +49,7 @@ export const isWin32 = (): boolean => isNode() && process.platform === 'win32';
  * Internal method for setting process.env
  * This is used to bypass terser library that does `process.env.FOO` string replacement
  * @param key the key to set
- * @param value the value set it to
+ * @param value the value to set it to
  */
 export const setProcessEnv = <T>(key: string, value: T): void => {
   if (isNode()) {

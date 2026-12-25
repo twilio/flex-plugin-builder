@@ -74,7 +74,7 @@ export const _validateTypescriptProject = (): void => {
 };
 
 /**
- * Checks the version of external libraries and exists if customer is using another version
+ * Checks the version of external libraries and exits if customer is using another version
  *
  * @param flexUIPkg   the flex-ui package.json
  * @param allowSkip   whether to allow skip
@@ -109,9 +109,9 @@ export const _verifyPackageVersion = (flexUIPkg: PackageJson, allowSkip: boolean
 };
 
 /**
- * Checks the version of external libraries and exists if customer is using another version
+ * Checks the version of external libraries and exits if customer is using another version
  *
- * allowSkip  whether to allow skip
+ * @param allowSkip  whether to allow skip
  * @private
  */
 /* c8 ignore next */

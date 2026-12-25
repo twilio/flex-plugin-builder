@@ -144,7 +144,7 @@ export default (
  * Prints the errors and warnings or a successful message when compilation finishes
  * @param port    the port the server is running on
  * @param localPlugins the local plugins running
- * @param showSuccessMsg    whether to show succecss message or not
+ * @param showSuccessMsg    whether to show success message or not
  * @param hasRemote         whether there are any remote plugins
  */
 export const compilerRenderer = (

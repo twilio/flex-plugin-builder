@@ -176,7 +176,7 @@ export const start = async (...args: string[]): Promise<StartScript> => {
   env.setHost('0.0.0.0');
   env.setPort(port);
 
-  // Future  node version will silently consume unhandled exception
+  // Future node versions will silently consume unhandled exceptions
   process.on('unhandledRejection', (err) => {
     throw err;
   });
