@@ -194,7 +194,7 @@ const warningPluginNotInAPI = (logger: Logger) => (pluginName: string) => {
  */
 const manualUpgrade = (logger: Logger) => (files: string[]) => {
   logger.newline();
-  logger.warning('You are planning from older version of the Plugin Builder that require some manual change.');
+  logger.warning('You are upgrading from an older version of the Plugin Builder that requires some manual changes.');
   logger.newline();
   logger.info(
     "Please change all instances of {{import * as FlexPlugin from 'flex-plugin';}} to {{import * as FlexPlugin from '@twilio/flex-plugin';}} in the following files:",
